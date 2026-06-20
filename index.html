@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Alat Peraga Interaktif: Bentuk Muka Bumi</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Tailwind Config Customization -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            geo: {
+              50: '#f0fdf4',
+              100: '#dcfce7',
+              200: '#bbf7d0',
+              600: '#16a34a',
+              700: '#15803d',
+              800: '#166534',
+              900: '#14532d',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    /* Custom Scrollbar for the Left Panel Content to ensure no main layout scrolling */
+    .custom-scrollbar::-webkit-scrollbar {
+      width: 5px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-track {
+      background: #f1f5f9;
+      border-radius: 10px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 10px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+      background: #94a3b8;
+    }
+  </style>
+</head>
+<body class="bg-slate-900 flex items-center justify-center min-h-screen p-2 select-none font-sans overflow-hidden">
+
+  <!-- Main Canvas Container with EXACT 16:9 ratio (916px x 516px) -->
+  <div class="relative w-[916px] h-[516px] bg-slate-900 border border-slate-700 rounded-2xl shadow-2xl overflow-hidden flex flex-col">
+    
+    <!-- Top Bar / Header -->
+    <header class="bg-gradient-to-r from-geo-900 via-emerald-950 to-slate-900 px-4 py-2 border-b border-slate-700/80 flex justify-between items-center z-10 shrink-0">
+      <div class="flex items-center space-x-2">
+        <div class="p-1.5 bg-geo-700 text-white rounded-lg flex items-center justify-center">
+          <i class="fa-solid fa-earth-americas text-sm"></i>
+        </div>
+        <div>
+          <h1 class="text-xs font-bold text-slate-200 tracking-wider uppercase">Media Pembelajaran Geografi</h1>
+          <p class="text-[10px] text-emerald-400 font-semibold uppercase tracking-widest">Bentuk Muka Bumi (Fase E - Kelas X)</p>
+        </div>
+      </div>
+      <div class="flex items-center space-x-3 text-xs">
+        <span class="px-2 py-0.5 bg-slate-800 text-slate-300 rounded border border-slate-700/50 text-[10px] flex items-center gap-1">
+          <span class="inline-block w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span> Assemblr Edu Terhubung
+        </span>
+      </div>
+    </header>
+
+    <!-- Content Workspace Area -->
+    <main class="flex flex-1 overflow-hidden">
+      
+      <!-- LEFT PANEL: Interactive Panel (Tabs System) -->
+      <section class="w-[440px] bg-slate-800 flex flex-col border-r border-slate-700/60 overflow-hidden">
+        
+        <!-- Tab Navigation Buttons -->
+        <nav class="flex border-b border-slate-700/40 text-[11px] font-bold tracking-wide uppercase shrink-0">
+          <button onclick="switchTab('tujuan')" id="tab-btn-tujuan" class="flex-1 py-2.5 text-center transition-all border-b-2 border-emerald-500 text-emerald-400 bg-slate-800/50 flex items-center justify-center gap-1.5">
+            <i class="fa-solid fa-graduation-cap"></i> Tujuan &amp; Definisi
+          </button>
+          <button onclick="switchTab('teori')" id="tab-btn-teori" class="flex-1 py-2.5 text-center transition-all border-b-2 border-transparent text-slate-400 hover:text-slate-200 hover:bg-slate-750 flex items-center justify-center gap-1.5">
+            <i class="fa-solid fa-book-open"></i> Teori Endogen/Eksogen
+          </button>
+          <button onclick="switchTab('evaluasi')" id="tab-btn-evaluasi" class="flex-1 py-2.5 text-center transition-all border-b-2 border-transparent text-slate-400 hover:text-slate-200 hover:bg-slate-750 flex items-center justify-center gap-1.5">
+            <i class="fa-solid fa-circle-check"></i> Evaluasi Kuis
+          </button>
+        </nav>
+
+        <!-- Tab Contents Wrapper -->
+        <div class="flex-1 overflow-y-auto p-4 custom-scrollbar text-slate-300 text-xs">
+          
+          <!-- TAB 1: TUJUAN & DEFINISI -->
+          <div id="tab-tujuan" class="space-y-3.5 block">
+            <div class="bg-slate-750/35 border border-slate-700/40 p-3 rounded-lg">
+              <h2 class="text-xs font-bold text-emerald-400 mb-1.5 flex items-center gap-1.5">
+                <i class="fa-solid fa-bullseye"></i> TUJUAN PEMBELAJARAN
+              </h2>
+              <ul class="space-y-1 text-slate-300 leading-relaxed text-[11px]">
+                <li class="flex items-start gap-1">
+                  <i class="fa-solid fa-circle-check text-emerald-500 text-[8px] mt-1 shrink-0"></i>
+                  <span>Mengidentifikasi keanekaragaman bentuk muka bumi (relief daratan & lautan).</span>
+                </li>
+                <li class="flex items-start gap-1">
+                  <i class="fa-solid fa-circle-check text-emerald-500 text-[8px] mt-1 shrink-0"></i>
+                  <span>Menganalisis perbedaan serta karakteristik tenaga Endogen dan Eksogen.</span>
+                </li>
+                <li class="flex items-start gap-1">
+                  <i class="fa-solid fa-circle-check text-emerald-500 text-[8px] mt-1 shrink-0"></i>
+                  <span>Mengaitkan dampak pergeseran muka bumi terhadap kehidupan manusia.</span>
+                </li>
+              </ul>
+            </div>
+
+            <div class="space-y-2">
+              <h2 class="text-xs font-bold text-emerald-400 flex items-center gap-1.5">
+                <i class="fa-solid fa-earth-asia"></i> APA ITU BENTUK MUKA BUMI?
+              </h2>
+              <p class="leading-relaxed text-[11px] text-slate-300">
+                Bentuk muka bumi (relief) adalah konfigurasi fisik permukaan planet kita yang dinamis. Permukaan bumi tidak rata, melainkan memiliki dataran tinggi, lembah, gunung, palung laut, hingga pantai.
+              </p>
+              <p class="leading-relaxed text-[11px] text-slate-300">
+                Keunikan bentuk muka bumi ini tidak terjadi secara instan, melainkan hasil "perang" konstan antara kekuatan dari dalam bumi yang membangun relief, dan kekuatan dari atmosfer bumi yang terus-menerus merombak dan mengikisnya.
+              </p>
+            </div>
+
+            <!-- Visual Info Card -->
+            <div class="bg-gradient-to-br from-emerald-950/40 to-slate-800 border-l-4 border-emerald-500 p-2.5 rounded-r-lg flex items-center gap-3">
+              <i class="fa-solid fa-circle-info text-emerald-400 text-lg shrink-0"></i>
+              <p class="text-[10px] text-slate-300 leading-tight">
+                Gunakan panel kanan 3D secara interaktif! Putar (drag), zoom (scroll), dan jelajahi detail model bentuk bumi di samping.
+              </p>
+            </div>
+          </div>
+
+          <!-- TAB 2: TEORI ENDOGEN & EKSOGEN -->
+          <div id="tab-teori" class="space-y-3.5 hidden">
+            <!-- Tenaga Endogen -->
+            <div class="bg-red-950/20 border border-red-500/20 p-3 rounded-lg">
+              <div class="flex items-center justify-between mb-1.5">
+                <h3 class="text-xs font-bold text-red-400 flex items-center gap-1.5">
+                  <i class="fa-solid fa-volcano"></i> 1. TENAGA ENDOGEN (Membangun)
+                </h3>
+                <span class="text-[9px] bg-red-500/10 text-red-400 px-1.5 py-0.5 rounded font-mono font-bold">INTERNAL</span>
+              </div>
+              <p class="text-[11px] leading-relaxed text-slate-300 mb-2">
+                Kekuatan pembentuk relief yang bersumber dari dalam inti dan kerak bumi. Sifat utamanya adalah konstruktif (membangun).
+              </p>
+              <div class="grid grid-cols-3 gap-1.5 text-center text-[10px]">
+                <div class="bg-slate-800 p-1.5 rounded border border-slate-700/40">
+                  <span class="font-bold text-red-300 block">Tektonisme</span>
+                  Patahan & lipatan lempeng.
+                </div>
+                <div class="bg-slate-800 p-1.5 rounded border border-slate-700/40">
+                  <span class="font-bold text-red-300 block">Vulkanisme</span>
+                  Aktivitas terobosan magma.
+                </div>
+                <div class="bg-slate-800 p-1.5 rounded border border-slate-700/40">
+                  <span class="font-bold text-red-300 block">Seisme</span>
+                  Getaran gempa bumi tektonik/vulkanik.
+                </div>
+              </div>
+            </div>
+
+            <!-- Tenaga Eksogen -->
+            <div class="bg-blue-950/20 border border-blue-500/20 p-3 rounded-lg">
+              <div class="flex items-center justify-between mb-1.5">
+                <h3 class="text-xs font-bold text-blue-400 flex items-center gap-1.5">
+                  <i class="fa-solid fa-wind"></i> 2. TENAGA EKSOGEN (Merusak)
+                </h3>
+                <span class="text-[9px] bg-blue-500/10 text-blue-400 px-1.5 py-0.5 rounded font-mono font-bold">EKSTERNAL</span>
+              </div>
+              <p class="text-[11px] leading-relaxed text-slate-300 mb-2">
+                Kekuatan perombak relief muka bumi yang dipengaruhi atmosfer, air, makhluk hidup, maupun gletser. Bersifat destruktif (meratakan).
+              </p>
+              <div class="grid grid-cols-4 gap-1.5 text-center text-[9px]">
+                <div class="bg-slate-800 p-1 rounded border border-slate-700/40">
+                  <span class="font-bold text-blue-300 block">Pelapukan</span>
+                  Hancurnya batuan di tempat.
+                </div>
+                <div class="bg-slate-800 p-1 rounded border border-slate-700/40">
+                  <span class="font-bold text-blue-300 block">Erosi</span>
+                  Pengikisan & pemindahan batuan.
+                </div>
+                <div class="bg-slate-800 p-1 rounded border border-slate-700/40">
+                  <span class="font-bold text-blue-300 block">Sedimentasi</span>
+                  Pengendapan material kikis.
+                </div>
+                <div class="bg-slate-800 p-1 rounded border border-slate-700/40">
+                  <span class="font-bold text-blue-300 block">Masswasting</span>
+                  Longsoran akibat gaya gravitasi.
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- TAB 3: EVALUASI INTERAKTIF -->
+          <div id="tab-evaluasi" class="space-y-3.5 hidden">
+            <!-- Quiz Start / Panel -->
+            <div id="quiz-intro-panel" class="space-y-3">
+              <div class="text-center py-4 bg-slate-750/30 rounded-lg border border-slate-750 p-3">
+                <i class="fa-solid fa-clipboard-question text-3xl text-emerald-400 mb-1.5"></i>
+                <h3 class="text-xs font-bold text-slate-100">Evaluasi Pemahaman Materi</h3>
+                <p class="text-[11px] text-slate-400 mb-3 leading-relaxed">
+                  Uji pemahamanmu dengan menjawab 5 soal interaktif mengenai mekanisme pembentukan muka bumi.
+                </p>
+                <button onclick="startQuiz()" class="px-5 py-2 bg-emerald-600 hover:bg-emerald-500 text-white rounded-lg text-xs font-bold shadow-md hover:shadow-emerald-500/10 active:scale-95 transition-all">
+                  Mulai Evaluasi
+                </button>
+              </div>
+            </div>
+
+            <!-- Quiz Running Panel -->
+            <div id="quiz-play-panel" class="hidden space-y-3">
+              <!-- Progress Indicator -->
+              <div class="flex justify-between items-center text-[10px] text-slate-400">
+                <span>Soal <strong id="current-question-num" class="text-emerald-400">1</strong> dari 5</span>
+                <span class="bg-emerald-500/10 text-emerald-400 px-2 py-0.5 rounded-full font-bold" id="quiz-timer">Skor Aktif: 0</span>
+              </div>
+              <div class="w-full bg-slate-700 h-1 rounded-full overflow-hidden">
+                <div id="quiz-progress-bar" class="bg-emerald-500 h-full transition-all duration-300" style="width: 20%;"></div>
+              </div>
+
+              <!-- Question Title -->
+              <div class="bg-slate-750 p-2.5 rounded-lg border border-slate-700/55 min-h-[55px] flex items-center">
+                <p id="question-text" class="text-[11px] font-semibold text-slate-200 leading-relaxed"></p>
+              </div>
+
+              <!-- Options -->
+              <div id="question-options" class="space-y-1.5">
+                <!-- Buttons dynamically loaded here -->
+              </div>
+
+              <!-- Action buttons -->
+              <div class="flex justify-between items-center pt-1">
+                <span id="feedback-text" class="text-[10px] font-bold"></span>
+                <button id="next-btn" onclick="nextQuestion()" disabled class="px-3.5 py-1.5 bg-slate-700 text-slate-400 rounded text-[11px] font-bold flex items-center gap-1.5 cursor-not-allowed transition-all">
+                  <span>Selanjutnya</span> <i class="fa-solid fa-chevron-right text-[10px]"></i>
+                </button>
+              </div>
+            </div>
+
+            <!-- Quiz Results Panel -->
+            <div id="quiz-result-panel" class="hidden text-center py-4 space-y-3">
+              <div class="inline-flex items-center justify-center w-14 h-14 rounded-full bg-emerald-500/10 border-2 border-emerald-500 text-emerald-400 text-2xl animate-bounce">
+                <i class="fa-solid fa-medal"></i>
+              </div>
+              <div>
+                <h3 class="text-sm font-bold text-slate-100">Evaluasi Selesai!</h3>
+                <p class="text-[10px] text-slate-400">Kerja bagus, kamu telah menyelesaikan semua pertanyaan.</p>
+              </div>
+              <div class="bg-slate-750 border border-slate-700 p-3 rounded-lg inline-block min-w-[140px]">
+                <div class="text-[10px] text-slate-400 uppercase tracking-widest">Skor Akhir</div>
+                <div class="text-3xl font-extrabold text-emerald-400" id="final-score">0</div>
+                <div class="text-[9px] text-slate-300 mt-1" id="quiz-evaluation-comment">Luar biasa!</div>
+              </div>
+              <div class="flex justify-center gap-2">
+                <button onclick="startQuiz()" class="px-4 py-2 bg-slate-700 hover:bg-slate-650 text-slate-200 rounded text-xs font-semibold active:scale-95 transition-all">
+                  Ulangi Kuis
+                </button>
+                <button onclick="switchTab('tujuan')" class="px-4 py-2 bg-emerald-600 hover:bg-emerald-500 text-white rounded text-xs font-semibold active:scale-95 transition-all">
+                  Pelajari Lagi
+                </button>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Footer inside the left panel to anchor details -->
+        <footer class="bg-slate-850/80 p-2.5 border-t border-slate-700/60 flex items-center justify-between shrink-0">
+          <div class="flex items-center gap-1 text-[10px] text-slate-400">
+            <i class="fa-regular fa-copyright"></i> <span>Geografi Kelas X SMA</span>
+          </div>
+          <span class="text-[10px] font-bold text-emerald-500">Kementerian Pendidikan</span>
+        </footer>
+
+      </section>
+
+      <!-- RIGHT PANEL: Assemblr Edu 3D/AR Frame Holder -->
+      <section class="flex-1 bg-slate-950 relative flex flex-col overflow-hidden">
+        
+        <!-- Frame Overlay Header Info -->
+        <div class="absolute top-3 left-3 bg-slate-900/90 backdrop-blur border border-slate-700/70 py-1 px-2.5 rounded-md flex items-center gap-1.5 z-10 shadow-lg pointer-events-none">
+          <span class="w-2 h-2 bg-emerald-500 rounded-full animate-ping"></span>
+          <span class="text-[10px] font-bold text-slate-300 uppercase tracking-wide">3D INTERACTIVE PLAYER</span>
+        </div>
+
+        <!-- Quick Reset/Control Info Button -->
+        <div class="absolute bottom-3 right-3 bg-slate-900/90 backdrop-blur border border-slate-700/70 py-1 px-2 rounded-md flex items-center gap-1 z-10 shadow-lg cursor-pointer hover:bg-slate-800 transition" onclick="reloadIframe()">
+          <i class="fa-solid fa-arrows-rotate text-[10px] text-slate-300"></i>
+          <span class="text-[9px] text-slate-300 font-bold uppercase tracking-wider">Muat Ulang 3D</span>
+        </div>
+
+        <!-- Loader overlay while iframe loaded (visual depth representation) -->
+        <div id="iframe-loader" class="absolute inset-0 bg-slate-900/95 flex flex-col items-center justify-center z-0 pointer-events-none transition-opacity duration-700">
+          <div class="w-8 h-8 border-4 border-emerald-500 border-t-transparent rounded-full animate-spin mb-3"></div>
+          <p class="text-[11px] text-slate-400 font-bold uppercase tracking-widest">Memuat Assemblr Edu 3D Model...</p>
+        </div>
+
+        <!-- Actual Iframe Container -->
+        <div class="w-full h-full relative z-0">
+          <iframe 
+            id="assemblr-frame"
+            src="https://viewer.assemblrworld.com/Embed/-4mxxALynuvauPFlF9yf" 
+            allow="camera; microphone; gyroscope; accelerometer; magnetometer; xr-spatial-tracking; fullscreen" 
+            allowfullscreen
+            class="w-full h-full border-0"
+            onload="hideLoader()"
+          ></iframe>
+        </div>
+
+      </section>
+
+    </main>
+  </div>
+
+  <!-- Custom Javascript Logic -->
+  <script>
+    // Tab Navigation Logic
+    function switchTab(tabId) {
+      // Hide all tabs
+      document.getElementById('tab-tujuan').classList.add('hidden');
+      document.getElementById('tab-teori').classList.add('hidden');
+      document.getElementById('tab-evaluasi').classList.add('hidden');
+
+      // Unselect all tab buttons
+      const buttons = ['tujuan', 'teori', 'evaluasi'];
+      buttons.forEach(btn => {
+        const el = document.getElementById(`tab-btn-${btn}`);
+        el.classList.remove('border-emerald-500', 'text-emerald-400', 'bg-slate-800/50');
+        el.classList.add('border-transparent', 'text-slate-400', 'hover:text-slate-200');
+      });
+
+      // Show active tab
+      document.getElementById(`tab-${tabId}`).classList.remove('hidden');
+      
+      // Select active tab button
+      const activeBtn = document.getElementById(`tab-btn-${tabId}`);
+      activeBtn.classList.remove('border-transparent', 'text-slate-400', 'hover:text-slate-200');
+      activeBtn.classList.add('border-emerald-500', 'text-emerald-400', 'bg-slate-800/50');
+    }
+
+    // 3D Iframe Reload helper
+    function reloadIframe() {
+      const loader = document.getElementById('iframe-loader');
+      const frame = document.getElementById('assemblr-frame');
+      loader.classList.remove('opacity-0');
+      frame.src = frame.src; // resets source to force reload
+    }
+
+    function hideLoader() {
+      const loader = document.getElementById('iframe-loader');
+      setTimeout(() => {
+        loader.classList.add('opacity-0');
+      }, 500);
+    }
+
+    // Interactive Quiz Questions Data
+    const questions = [
+      {
+        question: "Tenaga yang bersumber dari dalam bumi dan bersifat membangun relief muka bumi disebut dengan tenaga...",
+        options: [
+          { text: "Tenaga Eksogen", correct: false },
+          { text: "Tenaga Endogen", correct: true },
+          { text: "Tenaga Kosmis", correct: false },
+          { text: "Tenaga Fluvial", correct: false }
+        ]
+      },
+      {
+        question: "Berikut ini yang termasuk ke dalam tiga aktivitas utama tenaga endogen adalah...",
+        options: [
+          { text: "Sedimentasi, Vulkanisme, Erosi", correct: false },
+          { text: "Pelapukan, Masswasting, Pelarutan", correct: false },
+          { text: "Tektonisme, Vulkanisme, Seisme", correct: true },
+          { text: "Gletser, Tektonisme, Deflasi", correct: false }
+        ]
+      },
+      {
+        question: "Pelapukan batuan akibat pengaruh perubahan suhu yang ekstrem di wilayah gurun pasir merupakan contoh dari tenaga...",
+        options: [
+          { text: "Eksogen", correct: true },
+          { text: "Endogen", correct: false },
+          { text: "Vulkanik", correct: false },
+          { text: "Seismik", correct: false }
+        ]
+      },
+      {
+        question: "Proses pengendapan material batuan hasil pengikisan oleh air, angin, atau gletser ke suatu wilayah cekungan disebut...",
+        options: [
+          { text: "Erosi", correct: false },
+          { text: "Pelapukan", correct: false },
+          { text: "Sedimentasi", correct: true },
+          { text: "Lipatan Tektonik", correct: false }
+        ]
+      },
+      {
+        question: "Pergerakan magma yang berusaha menyusup ke permukaan bumi melalui celah batuan disebut peristiwa...",
+        options: [
+          { text: "Erupsi Eksogen", correct: false },
+          { text: "Pelapukan Organik", correct: false },
+          { text: "Tektonisme Patahan", correct: false },
+          { text: "Vulkanisme", correct: true }
+        ]
+      }
+    ];
+
+    let currentQuestionIdx = 0;
+    let score = 0;
+    let optionSelected = false;
+
+    function startQuiz() {
+      currentQuestionIdx = 0;
+      score = 0;
+      optionSelected = false;
+      
+      document.getElementById('quiz-intro-panel').classList.add('hidden');
+      document.getElementById('quiz-result-panel').classList.add('hidden');
+      document.getElementById('quiz-play-panel').classList.remove('hidden');
+
+      loadQuestion();
+    }
+
+    function loadQuestion() {
+      optionSelected = false;
+      const qData = questions[currentQuestionIdx];
+      
+      // Update UI Progress
+      document.getElementById('current-question-num').innerText = currentQuestionIdx + 1;
+      document.getElementById('quiz-timer').innerText = `Skor: ${score}`;
+      document.getElementById('quiz-progress-bar').style.width = `${((currentQuestionIdx + 1) / questions.length) * 100}%`;
+      
+      // Load Text
+      document.getElementById('question-text').innerText = qData.question;
+      
+      // Feedback reset
+      const feedback = document.getElementById('feedback-text');
+      feedback.innerText = "";
+      feedback.className = "text-[10px] font-bold";
+
+      // Load Options
+      const optionsContainer = document.getElementById('question-options');
+      optionsContainer.innerHTML = '';
+
+      qData.options.forEach((opt, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = "w-full text-left p-2 bg-slate-700/60 hover:bg-slate-700 border border-slate-700 rounded text-[10px] font-medium transition-all text-slate-200 flex items-center justify-between";
+        btn.innerHTML = `
+          <span>${String.fromCharCode(65 + idx)}. ${opt.text}</span>
+          <span class="icon-container hidden"><i class="fa-solid"></i></span>
+        `;
+        btn.onclick = () => selectOption(btn, opt.correct);
+        optionsContainer.appendChild(btn);
+      });
+
+      // Disable Next Button
+      const nextBtn = document.getElementById('next-btn');
+      nextBtn.disabled = true;
+      nextBtn.className = "px-3.5 py-1.5 bg-slate-700 text-slate-400 rounded text-[11px] font-bold flex items-center gap-1.5 cursor-not-allowed transition-all";
+    }
+
+    function selectOption(selectedBtn, isCorrect) {
+      if (optionSelected) return; // Prevent multiple clicks on options
+      optionSelected = true;
+
+      const optionsContainer = document.getElementById('question-options');
+      const buttons = optionsContainer.getElementsByTagName('button');
+      const feedback = document.getElementById('feedback-text');
+
+      // Check correct / wrong and give styles
+      if (isCorrect) {
+        score += 20;
+        selectedBtn.classList.add('bg-emerald-500/20', 'border-emerald-500', 'text-emerald-300');
+        selectedBtn.querySelector('.icon-container').classList.remove('hidden');
+        selectedBtn.querySelector('.icon-container i').classList.add('fa-circle-check', 'text-emerald-400');
+        feedback.innerText = "Jawaban Benar! 🎉";
+        feedback.className = "text-[10px] font-bold text-emerald-400";
+      } else {
+        selectedBtn.classList.add('bg-red-500/20', 'border-red-500', 'text-red-300');
+        selectedBtn.querySelector('.icon-container').classList.remove('hidden');
+        selectedBtn.querySelector('.icon-container i').classList.add('fa-circle-xmark', 'text-red-400');
+        feedback.innerText = "Jawaban Salah ❌";
+        feedback.className = "text-[10px] font-bold text-red-400";
+
+        // Show the correct answer
+        const qData = questions[currentQuestionIdx];
+        const correctIdx = qData.options.findIndex(o => o.correct);
+        if (correctIdx !== -1) {
+          const correctBtn = buttons[correctIdx];
+          correctBtn.classList.add('bg-emerald-500/10', 'border-emerald-500/50', 'text-emerald-300');
+        }
+      }
+
+      // Update active score indicator instantly
+      document.getElementById('quiz-timer').innerText = `Skor: ${score}`;
+
+      // Disable hover styles and clicks for other buttons
+      for (let btn of buttons) {
+        btn.classList.remove('hover:bg-slate-700');
+        btn.disabled = true;
+      }
+
+      // Enable Next Button
+      const nextBtn = document.getElementById('next-btn');
+      nextBtn.disabled = false;
+      nextBtn.className = "px-3.5 py-1.5 bg-emerald-600 hover:bg-emerald-500 text-white rounded text-[11px] font-bold flex items-center gap-1.5 active:scale-95 transition-all cursor-pointer";
+    }
+
+    function nextQuestion() {
+      currentQuestionIdx++;
+      if (currentQuestionIdx < questions.length) {
+        loadQuestion();
+      } else {
+        showResults();
+      }
+    }
+
+    function showResults() {
+      document.getElementById('quiz-play-panel').classList.add('hidden');
+      document.getElementById('quiz-result-panel').classList.remove('hidden');
+
+      // Set score and comment
+      document.getElementById('final-score').innerText = score;
+
+      const commentEl = document.getElementById('quiz-evaluation-comment');
+      if (score === 100) {
+        commentEl.innerText = "Sempurna! Kamu memahami bentuk muka bumi dengan sangat baik.";
+        commentEl.className = "text-[9px] text-emerald-400 font-bold mt-1";
+      } else if (score >= 60) {
+        commentEl.innerText = "Bagus! Kamu sudah menguasai sebagian besar materi.";
+        commentEl.className = "text-[9px] text-yellow-400 font-semibold mt-1";
+      } else {
+        commentEl.innerText = "Coba lagi! Pelajari kembali penjelasan Teori Endogen & Eksogen.";
+        commentEl.className = "text-[9px] text-red-400 font-medium mt-1";
+      }
+    }
+  </script>
+
+</body>
+</html>
